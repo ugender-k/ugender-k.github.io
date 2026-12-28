@@ -1,23 +1,23 @@
 // Add confirmed public product URLs here.
 const products = {isat:'', bikas:''}
 const $ = id => document.getElementById(id)
-for(const [id,url] of Object.entries(products)) if(url) $(id).innerHTML='<a href="'+url+'">'+$(id).textContent+' ↗︎</a>'
+for(const [id,url] of Object.entries(products)) if(url) $(id).innerHTML='<a href="'+url+'">'+$(id).textContent+'</a>'
 const studies = [
-{slug:'meterlatch',name:'MeterLatch',tint:'#d3e8c4',figure:overhead,art:'gateway',intro:'Route model requests and trace each call across providers.',
+{slug:'meterlatch',name:'MeterLatch',tint:'#541238;color:#ffe9de',figure:overhead,art:'gateway',intro:'Route model requests and trace each call across providers.',
 question:'What does a gateway add to response time?',
 body:'I built an OpenAI-compatible gateway that checks shared token budgets before dispatch and reconciles usage after streaming. To isolate its overhead, I paired direct requests with requests through the gateway.',
 context:'With a local mock provider at 40 requests per second per path, the median trial P95 difference was 3.556 ms across 60,000 successful pairs. Real inference changed the picture.',
 metrics:[['Normalized matches out of 600 prompts, higher is better',['Matched random','Fixed 7B','Frozen policy'],[484,545,549],600],['Simulated cost in units, lower is better',['Fixed 7B','Frozen policy'],[1200,1012]]],
 note:'In offline replay, the policy routed 188 sentiment prompts to 1.5B. The accuracy interval against fixed 7B included zero. The cost comparison assumes one unit per small call and two per large call. GPU savings remain unmeasured.',
 result:'All 80 live inference pairs completed, but P95 overhead ranged from 34.99 to 56.59 ms across four conditions. Each exceeded the 20 ms target.'},
-{slug:'llm-serving-platform',name:'LLM Serving Platform',tint:'#fbe2a6',figure:waiting,art:'batch',intro:'Explore how continuous batching changes inference performance in vLLM.',
+{slug:'llm-serving-platform',name:'LLM Serving Platform',tint:'#ee6a3c',figure:waiting,art:'batch',intro:'Explore how continuous batching changes inference performance in vLLM.',
 question:'Who waits when four clients share two CPU cores?',
 body:'I served Qwen2.5-1.5B-Instruct through vLLM and changed the maximum active sequences from one to four. Each configuration completed 200 requests and generated 1,586 tokens.',
 context:'With four sequences, more requests could make progress at once. That reduced queueing for short prompts, while each stream had to share compute.',
 metrics:[['Output tokens per second, higher is better',['One slot','Four slots'],[1.294,1.752]],['Median seconds to first text, lower is better',['One slot','Four slots'],[22.27,4.58]],['Median seconds per subsequent token (estimated), lower is better',['One slot','Four slots'],[0.287,1.782]]],
 note:'These are local CPU measurements. Subsequent token time is estimated. Longer outputs and GPU deployments need separate measurements.',
 result:'Four active sequences raised output throughput by 35.4% and cut median time to first text from 22.27 to 4.58 seconds. Subsequent tokens arrived more slowly.'},
-{slug:'ratchet-agent',name:'Ratchet',tint:'#cbe4e6',figure:tasks,art:'agent',intro:'Follow a coding agent as it reads, edits and tests a repository.',
+{slug:'ratchet-agent',name:'Ratchet',tint:'#ea8f8b',figure:tasks,art:'agent',intro:'Follow a coding agent as it reads, edits and tests a repository.',
 question:'Does a separate planner help a local coding model?',
 body:'I built a LangGraph CLI agent with SQLite checkpoints after each node. When a session resumes, the agent checks logged tool results before repeating a write. A gate handles approval for sensitive actions.',
 context:'I ran Qwen2.5-Coder 7B on 20 bug fixes across four small repositories. Each task had one run at temperature zero and a 25-step limit. I compared a planner plus coder with the coder alone.',
@@ -61,14 +61,14 @@ row(i===keys.length-1?'b':'a',key,values[i].toLocaleString('en-US',{maximumFract
 
 // The shared transition name lets the browser morph the artwork between list and case study.
 const picture=s=>`<img alt="" src="assets/${s.art}.webp" style="view-transition-name:${s.art}">`
-$('projects').innerHTML=studies.map((s,i)=>`<div class="study" id="card-${s.slug}"><a class="cover" style="--tint:${s.tint}" href="#${s.slug}"><span class="label">0${i+1} / ${["AI gateway","Inference","Coding agent"][i]}</span><span class="name">${s.name}</span>${picture(s)}<span class="go">Read case study →</span></a>
+$('projects').innerHTML=studies.map(s=>`<div class="study" id="card-${s.slug}"><a class="cover" style="--tint:${s.tint}" href="#${s.slug}"><span class="name">${s.name}</span>${picture(s)}<span class="go">Read the case study</span></a>
 <div><h3><a href="#${s.slug}">${s.question}</a></h3><p>${s.result}</p>${s.figure()}</div></div>`).join('')
 $('summary').innerHTML=studies.map(s=>`<h3>${s.name}</h3><p>${s.result}</p>`).join('')
 
 function study(s){
 const next=studies[(studies.indexOf(s)+1)%studies.length]
 $('detail').innerHTML=`<div class="top wrap" style="--tint:${s.tint}"><a href="#work">Back to all work</a><div><div><h1>${s.question}</h1><p><strong>${s.name}.</strong> ${s.intro}</p>
-<div class="actions"><a href="https://github.com/ugender-k/${s.slug}">Source code ↗︎</a><a href="https://ugender-k.github.io/${s.slug}/">Experiment details and demo ↗︎</a></div></div>${picture(s)}</div></div>
+<div class="actions"><a href="https://github.com/ugender-k/${s.slug}">Source code</a><a href="https://ugender-k.github.io/${s.slug}/">Experiment details and demo</a></div></div>${picture(s)}</div></div>
 <div class="read wrap"><p class="result">${s.result}</p><p>${s.body}</p>${s.figure()}<p>${s.context}</p>${s.metrics.map(bars).join('')}<p>${s.note}</p></div>
 <a class="next wrap" style="--tint:${next.tint}" href="#${next.slug}">Next project: ${next.name}<span class="name">${next.question}</span></a>`
 }
