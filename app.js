@@ -91,7 +91,7 @@ $('theme').onclick=()=>{theme(document.documentElement.dataset.theme!=='dark');t
 let view,homeY=0,viaLink=false
 document.addEventListener('click',e=>{
 const a=e.target.closest('a[href^="#"]')
-if(a&&a.hash!==location.hash&&!e.metaKey&&!e.ctrlKey)viaLink=true
+if(a&&!e.defaultPrevented&&a.hash!==location.hash&&!e.metaKey&&!e.ctrlKey)viaLink=true
 })
 function route(){
 const id=location.hash.slice(1),s=studies.find(x=>x.slug===id)
