@@ -2,14 +2,14 @@
 [hidden]{display:none!important}
 /* field = the big colour blocks, print = ink on them. Tints and --deep stay fixed because the artwork is green and orange ink. */
 :root{--deep:#003b2e;--marigold:#f5b52e;
---paper:#fff;--ink:#0a2a22;--quiet:#47625a;--rule:#c4d3cc;--track:#e3ebe6;--mark:#cf5a12;
+--paper:#faf9f2;--ink:#0a2a22;--quiet:#47625a;--rule:#c4d3cc;--track:#e3ebe6;--mark:#cf5a12;
 --field:var(--marigold);--print:var(--deep);--band:var(--deep);--band-ink:#eef6ee;
 --pad:clamp(20px,4.5vw,72px)}
 [data-theme=dark]{color-scheme:dark;--paper:#04211a;--ink:#eaf4ec;--quiet:#a3c0b3;--rule:#2b5145;--track:#123a2f;--mark:#ff9650;
 --field:var(--deep);--print:var(--marigold);--band:#0b4d3d}
 html{background:var(--paper);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 clamp(18px,1.35vw,21px)/1.5 'Anek Latin','Avenir Next',Arial,sans-serif}
-.wrap{padding-inline:max(var(--pad),calc((100% - 1360px)/2))}
+.wrap{padding-inline:max(var(--pad),calc((100% - 1220px)/2))}
 h1,h2,h3,h4,p,figure{margin:0}
 h1,h2,h3,h4,.brand,.mail,.name{font-family:'Anek Latin','Avenir Next Condensed','Arial Narrow',sans-serif;font-stretch:75%;font-weight:700;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(52px,8vw,124px);line-height:.86}
@@ -25,27 +25,51 @@ main:focus{outline:0}
 .skip{position:absolute;top:-100px;left:var(--pad);background:var(--paper);padding:12px;z-index:4}.skip:focus{top:8px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
 
-header{display:flex;align-items:center;gap:8px 32px;background:var(--field);color:var(--print);padding-block:18px;box-shadow:0 2px var(--field)}
-.brand{font-size:30px;margin-right:auto;text-decoration:none}
-nav{display:flex;gap:28px}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
-#theme{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
 
-.hero{position:relative;margin-top:-1px;isolation:isolate;overflow:hidden;background:var(--field);color:var(--print);min-height:min(calc(100svh - 80px),880px);display:grid}
-.hero .wrap{display:flex;flex-direction:column;align-items:flex-start;padding-block:clamp(28px,5vw,72px) clamp(32px,4vw,56px)}
-.hero h1{font-size:clamp(50px,min(9.4vw,15svh),160px);line-height:.86;max-width:8.6em;text-wrap:wrap}
-.hero p{margin:auto 0 24px;padding-top:32px;font-size:1.2em;line-height:1.35}
-/* The second mask layer hides a hard crop in the image near its lower left. */
-.ridge{position:absolute;z-index:-1;right:0;bottom:0;width:min(66vw,92svh,1040px);aspect-ratio:1122/686;background:currentColor;mask:url(assets/ridge.webp) 0 0/100% 100% no-repeat,linear-gradient(125deg,transparent 40%,#000 58%);mask-composite:intersect;clip-path:inset(3px 0 0)}
-
-#work{padding-block:clamp(72px,9vw,150px)}
+header,.brand,nav{display:flex;align-items:center}
+header{gap:32px;padding-block:20px;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font:600 22px Arial,sans-serif;letter-spacing:-.055em;margin-right:auto;text-decoration:none}
+nav{gap:32px}
+nav a,.actions a,.go{font:500 16px Arial,sans-serif;text-decoration:none}
+nav a{padding:10px 0}
+nav a:hover,.actions a:not(.btn):hover,.cover:hover .go{text-decoration:underline}
+#theme{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%}
+#theme:hover{background:var(--track)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-block:clamp(66px,6.3vw,104px)}
+.label{font:500 12px/1.5 Menlo,monospace;text-transform:uppercase;letter-spacing:.09em}
+.status{display:flex;align-items:center;gap:12px}
+.status:before{content:"";width:8px;height:8px;background:#259565;border-radius:50%;box-shadow:0 0 0 5px #2595651a;margin-left:5px}
+.hero h1,h2,.study h3,.top h1,#resume h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.058em;line-height:1.02}
+.hero h1{font-size:clamp(78px,8.5vw,134px);margin:28px 0;line-height:.92}
+.hero em{color:#12624d}
+.hero p{font:400 clamp(18px,1.52vw,22px)/1.48 Arial,sans-serif;max-width:min(42vw,465px);letter-spacing:-.02em;color:var(--quiet);margin-bottom:32px}
+.btn{background:var(--ink);color:var(--paper);border-radius:40px;padding:16px 24px}
+.btn span{margin-left:16px;font-size:19px}
+.btn:hover{background:#14664e;color:white;text-decoration:none}
+.landscape{position:absolute;inset:0;z-index:-1;color:#004536}
+.landscape:before{content:"";position:absolute;inset:0;background:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:56px 56px;opacity:.37;mask-image:linear-gradient(100deg,transparent 35%,black 85%)}
+.sun{position:absolute;width:min(17vw,275px);aspect-ratio:1;border-radius:50%;right:min(20%,340px);bottom:39%;background:linear-gradient(#ff692f,#ffb453)}
+.ridge{position:absolute;bottom:-2px;right:-3%;width:min(77vw,1300px);height:94%;background:currentColor;mask:url(assets/ridge.webp) center/100% 100% no-repeat,linear-gradient(110deg,transparent 15%,black 36%);mask-composite:intersect;clip-path:inset(3px 0 0)}
+[data-theme=dark] .landscape{color:#54b396}
+[data-theme=dark] .hero em{color:#88dabb}
+h2{font-size:clamp(48px,5.5vw,84px)}
+#work{padding-block:clamp(52px,5vw,90px)}
+#work h2{display:flex;align-items:center;gap:4vw}
+#work h2:after{content:"";height:1px;background:var(--rule);flex:1}
+.cover,.more>div,#about img{border-radius:14px}
+.cover .name{margin-top:-20px}
+.cover{overflow:hidden}
+.more>div{border-top:1px solid var(--rule);border-radius:0;padding-top:28px}
+.job{padding-top:36px;border-top:1px solid #ffffff40}
 .study{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px);margin-top:clamp(64px,8vw,128px)}
-.study:first-child{margin-top:clamp(40px,5vw,72px)}
+.study:first-child{margin-top:clamp(32px,3vw,48px)}
 .cover{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:400px;padding:28px;background:var(--tint);color:var(--deep);text-decoration:none}
 .go{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .cover img{width:100%;display:block;margin-block:auto}
 .name{font-size:clamp(30px,2.6vw,40px)}
 .cover:hover .name{text-decoration:underline;text-decoration-thickness:3px}
-.study h3{font-size:clamp(38px,4.6vw,72px)}
+.study h3{font-size:clamp(36px,3.6vw,56px)}
 .study h3 a{text-decoration:none}.study h3 a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .study h3+p{margin:20px 0 36px}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(72px,9vw,140px)}
@@ -112,15 +136,21 @@ footer{background:var(--field);color:var(--print);padding-block:clamp(56px,7vw,1
 
 @media(max-width:800px){
 header{flex-wrap:wrap;padding-block:12px 6px}nav{order:3;width:100%;justify-content:space-between;gap:12px}
-.hero{min-height:0}.hero h1{font-size:clamp(46px,13.6vw,96px)}
-.hero .wrap{padding-bottom:58vw}.hero p{margin-top:0;padding-top:24px}
-.ridge{width:112vw;right:-12vw}
+.hero .wrap{padding-block:46px 56vw}
+.hero h1{font-size:clamp(54px,15vw,100px);margin:24px 0}
+.hero p{max-width:440px;margin-bottom:24px}
+.landscape{top:auto;height:55vw}
+.ridge{width:110%;right:-5%}
+.sun{width:26%;bottom:38%;right:28%}
+nav a{font-size:15px}
+.cover .name{margin-top:0}
 .study,.job,.products,.more,#about,.top>div{grid-template-columns:minmax(0,1fr)}
 .cover{min-height:0;padding:20px;gap:20px}
 .track .token{width:2px;margin-left:-1px}
 #about img{max-width:320px}#resume .btn{float:none;margin-bottom:28px}
 }
 @media(prefers-reduced-motion:no-preference){
+.cover img{transition:transform .5s ease}.cover:hover img{transform:scale(1.055)}
 .ridge{animation:draw 1.5s cubic-bezier(.3,0,.2,1)}
 @keyframes draw{from{clip-path:inset(3px 100% 0 0)}}
 ::view-transition-group(*){animation-duration:.4s}

@@ -61,7 +61,7 @@ row(i===keys.length-1?'b':'a',key,values[i].toLocaleString('en-US',{maximumFract
 
 // The shared transition name lets the browser morph the artwork between list and case study.
 const picture=s=>`<img alt="" src="assets/${s.art}.webp" style="view-transition-name:${s.art}">`
-$('projects').innerHTML=studies.map(s=>`<div class="study" id="card-${s.slug}"><a class="cover" style="--tint:${s.tint}" href="#${s.slug}"><span class="name">${s.name}</span>${picture(s)}<span class="go">Read the case study</span></a>
+$('projects').innerHTML=studies.map((s,i)=>`<div class="study" id="card-${s.slug}"><a class="cover" style="--tint:${s.tint}" href="#${s.slug}"><span class="label">0${i+1} / ${["AI gateway","Inference","Coding agent"][i]}</span><span class="name">${s.name}</span>${picture(s)}<span class="go">Read case study →</span></a>
 <div><h3><a href="#${s.slug}">${s.question}</a></h3><p>${s.result}</p>${s.figure()}</div></div>`).join('')
 $('summary').innerHTML=studies.map(s=>`<h3>${s.name}</h3><p>${s.result}</p>`).join('')
 
